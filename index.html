@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Lexend:wght@100..900&family=Lusitana:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+    <title>La Casa Amarilla</title>
+</head>
+<body>
+    <header>
+        <section class="header__bar">
+            <img class="header__icon header__icon--menu" src="./img/AB53510E-A3EC-474E-93C5-C8B462DA4A6C.jpeg" alt="Icono Menu" id="left-menu-icon">
+            <i class="header__cart-wrapper">
+                <img class="header__icon header__icon--cart" src="./img/bag_15051233.png" alt="Icono Carrito" id="cart-icon">
+                <span class="cart-badge" id="cart-badge">0</span>
+            </i>
+        </section>
+    </header>
+    <main>
+        <article class="banner">
+            <section class="banner__content">
+                <h2 class="banner__title">Productos de Calidad</h2>
+                <p class="banner__descripcion">Conoce la gran variedad de equipos que tenemos</p>
+            </section>
+        </article>
+
+        <section class="layout">
+            <article class="product--grid">
+                <section class="product-card" data-id="stilson" data-name="Llave stilson" data-price="500" data-img="./img/1B322925-5A98-4AEB-A3C7-CA8AACF216DE.jpeg">
+                    <img class="product-card__img" src="./img/1B322925-5A98-4AEB-A3C7-CA8AACF216DE.jpeg" alt="#">
+                    <h3 class="product-card__title">Llave Stillson</h3>
+                    <p class="product-card__price">Llave de tubo de 10''</p>
+                    <button class="btn btn--primary">Comprar</button>
+                    <button class="btn btn--primary add-to-cart" type="button">Agregar al carrito</button>
+                </section>
+                <section class="product-card" data-id="dados" data-name="Juego de Dados" data-price="800" data-img="./img/0678D701-0CF2-4F0D-8847-65EBCCA34EF0.jpeg">
+                    <img class="product-card__img" src="./img/0678D701-0CF2-4F0D-8847-65EBCCA34EF0.jpeg" alt="#">
+                    <h3 class="product-card__title">Juego de Dados</h3>
+                    <p class="product-card__price">Juego de dados mecanicos</p>
+                    <button class="btn btn--primary">Comprar</button>
+                    <button class="btn btn--primary add-to-cart" type="button">Agregar al carrito</button>
+                </section>
+                <section class="product-card" data-id="allen" data-name="Llave Allen" data-price="50" data-img="./img/86961536-09FA-4C11-A6EA-5386B6184B48.jpeg">
+                    <img class="product-card__img" src="./img/86961536-09FA-4C11-A6EA-5386B6184B48.jpeg" alt="#">
+                    <h3 class="product-card__title">Llave Inglesa</h3>
+                    <p class="product-card__price">Llave inglesa diferentes medidas</p>
+                    <button class="btn btn--primary">Comprar</button>
+                    <button class="btn btn--primary add-to-cart" type="button">Agregar al carrito</button>
+                </section>
+                <section class="product-card" data-id="perica" data-name="Llave Perica" data-price="350" data-img="./img/DA9076DA-8014-4659-AEDE-931651E3E62D.jpeg">
+                    <img class="product-card__img" src="./img/DA9076DA-8014-4659-AEDE-931651E3E62D.jpeg" alt="#">
+                    <h3 class="product-card__title">Llave Perica</h3>
+                    <p class="product-card__price">Llave perica de aleacion con cromo</p>
+                    <button class="btn btn--primary">Comprar</button>
+                    <button class="btn btn--primary add-to-cart" type="button">Agregar al carrito</button>
+                </section>
+                <section class="product-card" data-id="dados2" data-name="Dados Espaciales" data-price="450" data-img="./img/DC5B6A86-1E6F-4AA8-A391-7EACE051DA42.jpeg">
+                    <img class="product-card__img" src="./img/DC5B6A86-1E6F-4AA8-A391-7EACE051DA42.jpeg" alt="#">
+                    <h3 class="product-card__title">Dados Espaciales</h3>
+                    <p class="product-card__price">Juego de dados de prescicion de cobalto y niquel</p>
+                    <button class="btn btn--primary">Comprar</button>
+                    <button class="btn btn--primary add-to-cart" type="button">Agregar al carrito</button>
+                </section>
+                <section class="product-card" data-id="AllenS" data-name="Llave Allen Espacial" data-price="650" data-img="./img/86961536-09FA-4C11-A6EA-5386B6184B48.jpeg">
+                    <img class="product-card__img" src="./img/86961536-09FA-4C11-A6EA-5386B6184B48.jpeg" alt="#">
+                    <h3 class="product-card__title">Juego de Llaves Inglesas</h3>
+                    <p class="product-card__price">Juego de llaves inglesas espaciales larga duracion</p>
+                    <button class="btn btn--primary">Comprar</button>
+                    <button class="btn btn--primary add-to-cart" type="button">Agregar al carrito</button>
+                </section>
+            </article>
+        </section>
+    </main>
+
+    <aside class="cart" id="cart">
+        <section class="cart__header">
+            <h2 class="cart__title">Carrito</h2>
+            <img class="cart__icon" src="./img/cruzar.png" id="close-cart" alt="cerrar">
+        </section>
+        <section id="cart-items" class="cart__items"></section>
+
+        <section class="cart__footer">
+            <p class="cart__total">Total: <span id="cart-total">$0.00</span></p>
+            <button class="btn btn--primary">Pagar</button>
+        </section>
+
+    </aside>
+
+    <aside class="side-menu" id="left-menu">
+        <section class="side-menu__header">
+            <h2 class="side-menu__title">Menu</h2>
+            <button class="side-menu__close" id="close-left-menu" type="button">X</button>
+        </section>
+        
+        <nav class="side-menu__nav">
+        <a href="#contacto" class="side-menu__link">Contacto</a>
+        <a href="#suscripciones" class="side-menu__link">Suscripciones</a>
+        <a href="#sugerencias" class="side-menu__link">Sugerencias</a>
+        </nav>
+
+        <section class="side-menu__box" id="contacto">
+            <h3>Contacto</h3>
+            <p>Cel: 54342315</p>
+            <p>Email: luis@correo.com</p>
+        </section>
+       <section class="side-menu__box" id="suscripciones">
+            <h3>Suscripciones</h3>
+            <button class="btn btn--primary" type="button">Suscribirme</button>
+        </section>
+
+        <section class="side-menu__box" id="sugerencias">
+            <h3>Sugerencias</h3>
+            <textarea class="side-menu__textarea" placeholder="Escribe tu sugerencia..."></textarea>
+            <button class="btn btn--primary" type="button">Enviar</button>
+        </section> 
+    </aside>
+
+
+    <div class="page-overlay" id="page-overlay"></div>
+
+    <script src="./js/main.js"></script>
+
+</body>
+    <footer>
+        <article class="footer__grid">
+            <section class="footer-section">
+                <img class="header__icon header__icon--menu" src="./img/AB53510E-A3EC-474E-93C5-C8B462DA4A6C.jpeg" alt="Icono Menu" id="left-menu-icon">
+            </section>
+            <section>
+                <h3>Contactanos</h3>
+                <a href="tel:5233251023">5233251023</a>
+                <a href="mailto:correo@correo.com">correo@correo.com</a>
+            </section>
+        </article>
+    </footer>
+</html>

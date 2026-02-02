@@ -1,0 +1,6 @@
+@mixin panel {
+  background: $color-bg;
+  box-shadow: $shadow-panel;
+  box-sizing: border-box;
+  z-index: 9999;
+}

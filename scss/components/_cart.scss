@@ -1,0 +1,57 @@
+@use "../base/variables" as *;
+@use "../base/mixins" as *;
+
+.cart {
+  @include panel;
+
+  width: $cart-width;
+  max-width: 90vw;
+  height: calc(100vh - #{$cart-top});
+
+  position: fixed;
+  top: $cart-top;
+  right: calc(-1 * (#{$cart-width} + 40px)); // oculto (extra para asegurar)
+  padding: 25px;
+
+  transition: right $transition-fast;
+
+  &--open {
+    right: 0;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__title {
+    font-size: 25px;
+    margin: 0;
+  }
+
+  &__icon {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+  }
+
+  &__items {
+    display: grid;
+    gap: 12px;
+  }
+
+  &__footer {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid $color-border;
+  }
+
+  &__total {
+    font-size: 18px;
+    margin: 0 0 12px 0;
+  }
+}

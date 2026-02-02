@@ -1,0 +1,392 @@
+
+/* ========== Base / Reset ========== */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: "Lexend", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: #0f172a;
+  background: #f6f7fb;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+:root{
+  --primary: #0591c3;
+  --primary-dark: #04759e;
+  --bg: #f6f7fb;
+  --panel: #ffffff;
+  --muted: #e7eaf0;
+  --text: #0f172a;
+  --subtext: #475569;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(2, 8, 23, .10);
+  --shadow-soft: 0 8px 18px rgba(2, 8, 23, .08);
+}
+
+/* Container helper */
+.layout{
+  width: min(1100px, 92%);
+  margin: 0 auto;
+  padding: 24px 0 60px;
+}
+
+/* ========== Header ========== */
+header{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255,255,255,.82);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--muted);
+}
+
+.header__bar{
+  width: min(1100px, 92%);
+  margin: 0 auto;
+  padding: 14px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header__icon{
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  object-fit: cover;
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.header__icon:hover{
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-soft);
+}
+
+/* ========== Banner ========== */
+.banner{
+  width: 100%;
+  min-height: 320px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: url("https://airafitnessclub.es/web/wp-content/uploads/DSC05623-scaled-e1695912463146.jpg") center/cover no-repeat;
+}
+
+.banner::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(90deg, rgba(2,8,23,.72), rgba(2,8,23,.35));
+}
+
+.banner__content{
+  position: relative;
+  z-index: 1;
+  width: min(1100px, 92%);
+  padding: 38px 0;
+  color: #fff;
+}
+
+.banner__title{
+  margin: 0 0 10px;
+  font-size: clamp(28px, 4vw, 44px);
+  letter-spacing: .2px;
+}
+
+.banner__descripcion{
+  margin: 0;
+  font-size: clamp(14px, 1.6vw, 18px);
+  color: rgba(255,255,255,.92);
+}
+
+/* ========== Product Grid ========== */
+/* OJO: tu clase es product--grid (con doble guion). La respetamos. */
+.product--grid{
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 18px;
+}
+
+/* Card ocupa columnas responsivas */
+.product-card{
+  grid-column: span 4;
+  background: var(--panel);
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba(2,8,23,.04);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  display: grid;
+}
+
+.product-card:hover{
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+  border-color: rgba(5,145,195,.35);
+}
+
+.product-card__img{
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #eef2f6;
+}
+
+.product-card__title{
+  margin: 14px 14px 6px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.product-card__price{
+  margin: 0 14px 12px;
+  color: var(--subtext);
+  font-size: 14px;
+}
+
+/* zona de acciones */
+.product-card .btn{
+  margin: 0 14px 10px;
+}
+
+.product-card .btn:last-child{
+  margin-bottom: 16px;
+}
+
+/* Responsive columns */
+@media (max-width: 980px){
+  .product-card{ grid-column: span 6; }
+}
+@media (max-width: 600px){
+  .product-card{ grid-column: span 12; }
+}
+
+/* ========== Buttons (componente) ========== */
+.btn{
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--muted);
+  background: #fff;
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .15s ease, background .15s ease, border-color .15s ease;
+}
+
+/* tu HTML tiene btn--primary y una vez btn-primary: soportamos ambos */
+.btn--primary,
+.btn-primary{
+  background: var(--primary);
+  color: #fff;
+  border-color: transparent;
+}
+
+.btn--primary:hover,
+.btn-primary:hover{
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.btn:active{
+  transform: translateY(0);
+}
+
+/* ========== Panels (Cart + Side Menu) ========== */
+/* Overlay (cuando se abre un panel) */
+.page-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(2,8,23,.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+  z-index: 60;
+}
+
+.page-overlay.is-active{
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Base panel look */
+.cart,
+.side-menu{
+  position: fixed;
+  top: 72px; /* por el header sticky */
+  height: calc(100vh - 72px);
+  width: 360px;
+  max-width: 92vw;
+  background: var(--panel);
+  border: 1px solid var(--muted);
+  box-shadow: var(--shadow);
+  z-index: 70;
+  padding: 18px;
+  overflow: auto;
+  transition: transform .25s ease;
+}
+
+/* Cart right: cerrado por defecto */
+.cart{
+  right: 0;
+  transform: translateX(110%);
+}
+
+/* Menu left: cerrado por defecto */
+.side-menu{
+  left: 0;
+  transform: translateX(-110%);
+}
+
+/* Estados abiertos (con BEM) */
+.cart.cart--open{ transform: translateX(0); }
+.side-menu.side-menu--open{ transform: translateX(0); }
+
+/* Headers internos */
+.cart__header,
+.side-menu__header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--muted);
+}
+
+.cart__title,
+.side-menu__title{
+  margin: 0;
+  font-size: 18px;
+}
+
+.cart__icon{
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+}
+
+/* Cart content */
+.cart__items{
+  display: grid;
+  gap: 12px;
+}
+
+.cart__footer{
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--muted);
+}
+
+.cart__total{
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+
+/* Side menu */
+.side-menu__nav{
+  display: grid;
+  gap: 10px;
+  margin: 6px 0 14px;
+}
+
+.side-menu__link{
+  padding: 10px 12px;
+  border: 1px solid var(--muted);
+  border-radius: 12px;
+  background: #fff;
+  transition: border-color .15s ease, transform .15s ease;
+}
+
+.side-menu__link:hover{
+  border-color: rgba(5,145,195,.45);
+  transform: translateY(-1px);
+}
+
+.side-menu__box{
+  background: #fff;
+  border: 1px solid var(--muted);
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.side-menu__textarea{
+  width: 100%;
+  min-height: 90px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--muted);
+  outline: none;
+}
+.side-menu__textarea:focus{
+  border-color: rgba(5,145,195,.6);
+}
+
+/* close button */
+.side-menu__close{
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--muted);
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+}
+
+/* ========== Footer ========== */
+footer{
+  border-top: 1px solid var(--muted);
+  background: #fff;
+}
+
+.footer__grid{
+  width: min(1100px, 92%);
+  margin: 0 auto;
+  padding: 26px 0;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1.3fr 1fr;
+}
+
+.footer__grid h3{
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.footer__grid a{
+  display: block;
+  color: var(--subtext);
+  margin: 6px 0;
+  font-size: 14px;
+}
+@media (max-width: 700px){
+  .footer__grid{ grid-template-columns: 1fr; }
+}
+
+
+/* ===== Badge del carrito ===== */
+.header__cart-wrapper{
+  position: relative;
+  display: inline-flex;
+}
+
+.cart-badge{
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #ef4444; /* rojo moderno */
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: none;       /* oculto por defecto */
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+

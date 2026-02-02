@@ -1,0 +1,13 @@
+# Sass
+.sass-cache/
+*.map
+
+# Node
+node_modules/
+
+# macOS
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
